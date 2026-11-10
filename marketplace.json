@@ -1,0 +1,27 @@
+{
+  "$schema": "https://getbb.app/schemas/marketplace.schema.json",
+  "schemaVersion": 1,
+  "name": "thb-plugins",
+  "displayName": "Plugins de Thomas",
+  "description": "Des plugins bb pour les développeurs : cartographie des working dirs, modèle de données Rails par fonctionnalité.",
+  "plugins": [
+    {
+      "id": "mcd",
+      "displayName": "MCD",
+      "description": "Le modèle de données d'une app Rails par fonctionnalité : coche des modèles, vois le diagramme de classes, enregistre la vue.",
+      "icon": { "url": "./icons/mcd.svg" },
+      "tags": ["rails", "database", "diagram", "data-model"],
+      "author": { "name": "Thomas Blumenfeld", "github": "thb", "url": "https://github.com/thb" },
+      "source": { "git": { "url": "https://github.com/thb/bb-mcd.git", "range": "^0.1.0" } }
+    },
+    {
+      "id": "cartographie",
+      "displayName": "Cartographie",
+      "description": "Carte des working dirs de chaque projet : worktrees, branches, ports ouverts, et ce qu'il faut nettoyer.",
+      "icon": { "url": "./icons/cartographie.svg" },
+      "tags": ["git", "worktrees", "ports", "dev-servers"],
+      "author": { "name": "Thomas Blumenfeld", "github": "thb", "url": "https://github.com/thb" },
+      "source": { "git": { "url": "https://github.com/thb/bb-cartographie.git", "range": "^0.1.0" } }
+    }
+  ]
+}
