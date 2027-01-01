@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "license": "MIT",
   "author": "Thomas Blumenfeld (https://github.com/thb)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thb/bb-mockups.git"
+  },
+  "homepage": "https://github.com/thb/bb-mockups#readme",
   "type": "module",
   "engines": {
     "bb": ">=0.48",
