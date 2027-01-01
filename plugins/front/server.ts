@@ -380,7 +380,7 @@ export default async function plugin(bb: BbPluginApi) {
                 if (children.length) lines.push(`rend : ${children.join(", ")}`);
                 if (symbol.queryKey) lines.push(`clé : ${symbol.queryKey.key}${symbol.staleTime ? `  staleTime ${symbol.staleTime}` : ""}`);
                 for (const endpoint of symbol.endpoints) lines.push(`  ${endpoint.method} ${endpoint.path}`);
-                for (const key of symbol.invalidates) lines.push(`  invalide ${key.key}`);
+                for (const key of symbol.invalidatedKeys) lines.push(`  invalide ${key.key}`);
                 if (symbol.route) lines.push(`route ${symbol.route.url} (${symbol.route.id}) search: ${symbol.route.search.map((entry) => entry.name).join(", ") || "—"}`);
                 return lines.join("\n");
               })

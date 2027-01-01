@@ -555,7 +555,7 @@ function analyzeSymbol(sf: ts.SourceFile, module: string, name: string, statemen
     endpoints: [],
     queryKey: null,
     staleTime: null,
-    invalidates: [],
+    invalidatedKeys: [],
     setsData: [],
     outlet: false,
     route: null,
@@ -1252,7 +1252,7 @@ export function analyzeFront(input: AnalyzeInput): FrontApp {
       calls: [...callIds],
       uses: [...uses],
       queryKey: queryKeyEntry ? resolveKey(queryKeyEntry) : null,
-      invalidates: rawKeyRefs.filter((entry) => entry.target === "invalidate").map(resolveKey),
+      invalidatedKeys: rawKeyRefs.filter((entry) => entry.target === "invalidate").map(resolveKey),
       setsData: rawKeyRefs.filter((entry) => entry.target === "set").map(resolveKey),
       route,
     });

@@ -70,7 +70,7 @@ export function buildIndex(app: FrontApp): Index {
       push(renderedBy, symbol.route.component, symbol.id);
       referenced.add(symbol.route.component);
     }
-    for (const key of [...symbol.invalidates, ...symbol.setsData]) if (key.query) referenced.add(key.query);
+    for (const key of [...symbol.invalidatedKeys, ...symbol.setsData]) if (key.query) referenced.add(key.query);
   }
   const routes = app.symbols.filter((symbol) => symbol.route).sort((a, b) => a.route!.url.localeCompare(b.route!.url) || a.route!.id.localeCompare(b.route!.id));
   return { app, byId, byName, routes, renderedBy, queryUsers, hookUsers, referenced };
@@ -259,7 +259,7 @@ export function buildFeatureView(index: Index, feature: Feature, allSmells?: Sme
 export function refreshesCache(index: Index, symbol: SymbolInfo): boolean {
   const own = (candidate: SymbolInfo | undefined, depth: number): boolean => {
     if (!candidate || depth > 2) return false;
-    if (candidate.invalidates.length > 0 || candidate.setsData.length > 0) return true;
+    if (candidate.invalidatedKeys.length > 0 || candidate.setsData.length > 0) return true;
     return candidate.hooks.some((hook) => hook.target && own(index.byId.get(hook.target), depth + 1));
   };
   if (own(symbol, 0)) return true;
@@ -414,7 +414,7 @@ function stateMap(index: Index, routes: SymbolInfo[], inScope: SymbolInfo[]): St
 export function allInvalidations(index: Index): Map<string, { symbol: string; key: string; line: number }[]> {
   const map = new Map<string, { symbol: string; key: string; line: number }[]>();
   for (const symbol of index.app.symbols) {
-    for (const key of [...symbol.invalidates, ...symbol.setsData]) {
+    for (const key of [...symbol.invalidatedKeys, ...symbol.setsData]) {
       if (!key.root) continue;
       map.set(key.root, [...(map.get(key.root) ?? []), { symbol: symbol.id, key: key.key, line: key.line }]);
     }
@@ -616,7 +616,7 @@ export function findSmells(index: Index): Smell[] {
   const roots = new Set(app.symbols.map((symbol) => symbol.queryKey?.root).filter((root): root is string => Boolean(root)));
   const inlineRoots = new Set(app.symbols.flatMap((symbol) => symbol.hooks.map((hook) => hook.inlineRoot).filter((root): root is string => Boolean(root))));
   for (const symbol of app.symbols) {
-    for (const key of symbol.invalidates) {
+    for (const key of symbol.invalidatedKeys) {
       if (key.root && !roots.has(key.root) && !inlineRoots.has(key.root)) {
         add("dead-invalidation", "warn", symbol, `invalidateQueries ${key.key} ligne ${key.line} : aucune query n'a la racine "${key.root}".`, [], key.line);
       }
@@ -865,7 +865,7 @@ export function featureToText(index: Index, view: FeatureView, part: "all" | "ro
       const calls = hook.hooks.filter((call) => call.category !== "memo" && call.category !== "ref").map((call) => call.name);
       out.push(`${hook.name}(${hook.props.join(", ")})  ${calls.join(", ")}  — ${hook.module}:${hook.line}`);
       for (const endpoint of hook.endpoints) out.push(`    ${endpoint.method} ${endpoint.path}`);
-      for (const key of hook.invalidates) out.push(`    invalide ${key.key}`);
+      for (const key of hook.invalidatedKeys) out.push(`    invalide ${key.key}`);
     }
     out.push("");
   }

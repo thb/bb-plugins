@@ -146,7 +146,7 @@ export type SymbolInfo = {
   staleTime: string | null;
   /** Pour une query : écrite avec queryOptions() (typée) ou en objet nu. null hors query. */
   typedQuery: boolean | null;
-  invalidates: KeyRef[];
+  invalidatedKeys: KeyRef[];
   setsData: KeyRef[];
   /** Pour un composant : rend <Outlet />. */
   outlet: boolean;

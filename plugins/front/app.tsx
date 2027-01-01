@@ -667,14 +667,14 @@ function DataTab({ index, view, onSelect }: { index: Index; view: FeatureView; o
 
   const writers = [...view.mutations, ...view.components.filter((component) => component.hooks.some((hook) => hook.category === "mutation") && !view.mutations.includes(component))];
   const writeRows = [...new Set(writers)].map((symbol) => {
-    const invalidates = [
-      ...symbol.invalidates,
+    const invalidatedKeys = [
+      ...symbol.invalidatedKeys,
       ...symbol.setsData,
-      ...symbol.hooks.flatMap((hook) => (hook.target ? [...(index.byId.get(hook.target)?.invalidates ?? [])] : [])),
+      ...symbol.hooks.flatMap((hook) => (hook.target ? [...(index.byId.get(hook.target)?.invalidatedKeys ?? [])] : [])),
     ];
-    const refreshed = [...new Set(invalidates.flatMap((key) => (key.query ? [key.query] : key.root ? (queriesByRoot.get(key.root) ?? []) : [])))];
+    const refreshed = [...new Set(invalidatedKeys.flatMap((key) => (key.query ? [key.query] : key.root ? (queriesByRoot.get(key.root) ?? []) : [])))];
     const callers = [...(index.hookUsers.get(symbol.id) ?? [])].filter((id) => scope.has(id));
-    return { symbol, invalidates, refreshed, callers, ok: refreshesCache(index, symbol) };
+    return { symbol, invalidatedKeys, refreshed, callers, ok: refreshesCache(index, symbol) };
   });
 
   const arrow = <Icon name="ArrowRight" className="mx-auto size-3.5 text-muted-foreground" />;
@@ -739,7 +739,7 @@ function DataTab({ index, view, onSelect }: { index: Index; view: FeatureView; o
             <div className="font-medium text-muted-foreground">API</div>
             <div />
             <div className="font-medium text-muted-foreground">invalide → recharge</div>
-            {writeRows.map(({ symbol, invalidates, refreshed, callers, ok }) => (
+            {writeRows.map(({ symbol, invalidatedKeys, refreshed, callers, ok }) => (
               <div key={symbol.id} className="contents">
                 <div>{callers.length ? <Chips index={index} ids={callers} onSelect={onSelect} /> : <span className="text-muted-foreground">{symbol.kind === "component" ? "lui-même" : "—"}</span>}</div>
                 {arrow}
@@ -758,7 +758,7 @@ function DataTab({ index, view, onSelect }: { index: Index; view: FeatureView; o
                 </div>
                 {arrow}
                 <div className="space-y-1">
-                  {invalidates.map((key) => (
+                  {invalidatedKeys.map((key) => (
                     <div key={`${key.key}${key.line}`} className="break-all font-mono text-[11px]">
                       {key.key}
                     </div>
@@ -1001,10 +1001,10 @@ function DetailPanel({
             </div>
           </DetailRow>
         ) : null}
-        {symbol.invalidates.length || symbol.setsData.length ? (
+        {symbol.invalidatedKeys.length || symbol.setsData.length ? (
           <DetailRow label="Invalide">
             <div className="space-y-0.5 font-mono text-[12px]">
-              {[...symbol.invalidates, ...symbol.setsData].map((key) => (
+              {[...symbol.invalidatedKeys, ...symbol.setsData].map((key) => (
                 <div key={`${key.key}${key.line}`} className="break-all">
                   {key.key}
                 </div>

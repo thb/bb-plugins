@@ -149,7 +149,7 @@ test("mutation : endpoint et invalidations", () => {
     ["POST /v1/items/:id/rename"],
   );
   assert.deepEqual(
-    mutation.invalidates.map((key) => key.root),
+    mutation.invalidatedKeys.map((key) => key.root),
     ["items", "itemz"],
   );
 });
