@@ -1,0 +1,21 @@
+{
+  "from": "/Applications/bb.app/Contents/Resources/app.asar.unpacked/node_modules/bb-app/server/dist/builtin-plugins/thread-list/dist",
+  "bbVersion": "0.52.0",
+  "sdkVersion": "0.6.255",
+  "runtimeSlots": [
+    "classVarianceAuthority",
+    "clsx",
+    "jsxRuntime",
+    "pluginSdkApp",
+    "radixContextMenu",
+    "radixDialog",
+    "radixDropdownMenu",
+    "radixTooltip",
+    "react",
+    "reactDom",
+    "sharedUiIcon",
+    "sonner",
+    "tailwindMerge",
+    "zod"
+  ]
+}
