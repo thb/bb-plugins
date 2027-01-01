@@ -1,0 +1,42 @@
+{
+  "name": "bb-plugin-sections",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Thomas Blumenfeld (https://github.com/thb)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thb/bb-sections.git"
+  },
+  "homepage": "https://github.com/thb/bb-sections#readme",
+  "type": "module",
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.234"
+  },
+  "bb": {
+    "name": "Sections",
+    "description": "La liste de threads de bb, où chaque section ouvre Nouveau thread sur son projet, son modèle et son projet Tadah.",
+    "branding": {
+      "icon": "./assets/sections.svg"
+    },
+    "server": "./server.ts",
+    "app": "./vendor/thread-list.js",
+    "skills": [
+      "skills"
+    ]
+  },
+  "scripts": {
+    "vendor": "node scripts/vendor.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "bb plugin build"
+  },
+  "dependencies": {
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}
