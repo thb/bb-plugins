@@ -5,9 +5,10 @@
   "author": "Thomas Blumenfeld (https://github.com/thb)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/thb/bb-front.git"
+    "url": "git+https://github.com/thb/bb-plugins.git",
+    "directory": "plugins/front"
   },
-  "homepage": "https://github.com/thb/bb-front#readme",
+  "homepage": "https://github.com/thb/bb-plugins/tree/main/plugins/front#readme",
   "type": "module",
   "engines": {
     "bb": ">=0.48",

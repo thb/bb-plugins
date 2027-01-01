@@ -5,9 +5,10 @@
   "author": "Thomas Blumenfeld (https://github.com/thb)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/thb/bb-mockups.git"
+    "url": "git+https://github.com/thb/bb-plugins.git",
+    "directory": "plugins/mockups"
   },
-  "homepage": "https://github.com/thb/bb-mockups#readme",
+  "homepage": "https://github.com/thb/bb-plugins/tree/main/plugins/mockups#readme",
   "type": "module",
   "engines": {
     "bb": ">=0.48",

@@ -5,9 +5,10 @@
   "author": "Thomas Blumenfeld (https://github.com/thb)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/thb/bb-tadah.git"
+    "url": "git+https://github.com/thb/bb-plugins.git",
+    "directory": "plugins/tadah"
   },
-  "homepage": "https://github.com/thb/bb-tadah#readme",
+  "homepage": "https://github.com/thb/bb-plugins/tree/main/plugins/tadah#readme",
   "type": "module",
   "engines": {
     "bb": ">=0.48",

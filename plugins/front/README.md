@@ -8,7 +8,8 @@ qui mérite d'être simplifié. Voir [PLUGIN_OVERVIEW.md](PLUGIN_OVERVIEW.md).
 ## Installer
 
 ```sh
-bb plugin install git:https://github.com/thb/bb-front.git@^0.1.0
+bb marketplace add git:github.com/thb/bb-plugins@main
+bb plugin install front@thb-plugins
 ```
 
 Le plugin trouve les fronts React dans les dossiers des projets bb. Pour un

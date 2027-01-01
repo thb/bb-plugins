@@ -1,0 +1,23 @@
+{
+  "$schema": "https://getbb.app/schemas/plugins.schema.json",
+  "schemaVersion": 1,
+  "name": "thb-plugins",
+  "plugins": [
+    {
+      "name": "front",
+      "source": "./plugins/front"
+    },
+    {
+      "name": "mockups",
+      "source": "./plugins/mockups"
+    },
+    {
+      "name": "tadah",
+      "source": "./plugins/tadah"
+    },
+    {
+      "name": "sections",
+      "source": "./plugins/sections"
+    }
+  ]
+}

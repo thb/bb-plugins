@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "name": "thb-plugins",
   "displayName": "Plugins de Thomas",
-  "description": "Des plugins bb pour les développeurs : cartographie des working dirs, modèle de données Rails par fonctionnalité.",
+  "description": "Des plugins bb pour les développeurs : cartographie des working dirs, modèle de données Rails, front React, maquettes, tickets Tadah et sections de la sidebar.",
   "plugins": [
     {
       "id": "mcd",
@@ -22,6 +22,42 @@
       "tags": ["git", "worktrees", "ports", "dev-servers"],
       "author": { "name": "Thomas Blumenfeld", "github": "thb", "url": "https://github.com/thb" },
       "source": { "git": { "url": "https://github.com/thb/bb-cartographie.git", "range": "^0.1.0" } }
+    },
+    {
+      "id": "front",
+      "displayName": "Front",
+      "description": "Le front React (TanStack Router + Query) d'une app, fonctionnalité par fonctionnalité : routes, arbre de composants, état, données, et ce qui mérite d'être simplifié.",
+      "icon": { "url": "./plugins/front/assets/front.svg" },
+      "tags": ["react", "tanstack", "components", "refactoring"],
+      "author": { "name": "Thomas Blumenfeld", "github": "thb", "url": "https://github.com/thb" },
+      "source": { "git": { "url": "https://github.com/thb/bb-plugins.git", "subdir": "plugins/front", "range": "^0.1.0", "tagPrefix": "front/" } }
+    },
+    {
+      "id": "mockups",
+      "displayName": "Mockups",
+      "description": "Maquettes fil de fer d'une fonctionnalité : écrans, composants, parcours cliquables, notes d'ergonomie et retours.",
+      "icon": { "url": "./plugins/mockups/assets/mockups.svg" },
+      "tags": ["wireframes", "ux", "prototype", "design"],
+      "author": { "name": "Thomas Blumenfeld", "github": "thb", "url": "https://github.com/thb" },
+      "source": { "git": { "url": "https://github.com/thb/bb-plugins.git", "subdir": "plugins/mockups", "range": "^0.1.0", "tagPrefix": "mockups/" } }
+    },
+    {
+      "id": "tadah",
+      "displayName": "Tadah",
+      "description": "Le ticket Tadah de chaque thread en badge dans la sidebar, à la couleur de son statut.",
+      "icon": { "url": "./plugins/tadah/assets/ticket.svg" },
+      "tags": ["tadah", "tickets", "backlog", "sidebar"],
+      "author": { "name": "Thomas Blumenfeld", "github": "thb", "url": "https://github.com/thb" },
+      "source": { "git": { "url": "https://github.com/thb/bb-plugins.git", "subdir": "plugins/tadah", "range": "^0.1.0", "tagPrefix": "tadah/" } }
+    },
+    {
+      "id": "sections",
+      "displayName": "Sections",
+      "description": "La liste de threads de bb, où chaque section ouvre Nouveau thread sur son projet, son modèle et son projet Tadah.",
+      "icon": { "url": "./plugins/sections/assets/sections.svg" },
+      "tags": ["sidebar", "sections", "threads", "models"],
+      "author": { "name": "Thomas Blumenfeld", "github": "thb", "url": "https://github.com/thb" },
+      "source": { "git": { "url": "https://github.com/thb/bb-plugins.git", "subdir": "plugins/sections", "range": "^0.1.0", "tagPrefix": "sections/" } }
     }
   ]
 }
