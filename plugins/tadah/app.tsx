@@ -23,9 +23,7 @@ import type {
   ExperimentalPanelController,
   ExperimentalThreadRowMetadataDataInput,
   ExperimentalThreadRowMetadataProps,
-  PluginSidebarThread,
   PluginThreadActionDataInput,
-  PluginThreadActionTarget,
 } from "@get-bb/plugin-sdk/app";
 import { MAX_KEYS, rpcContract, type ThreadLink, type Ticket, type TicketRow } from "./contract.ts";
 import { rowTickets } from "./format.ts";
@@ -93,22 +91,6 @@ function ticketsOf(thread: ThreadLike & { id: string }, data: RowData | undefine
   return rowTickets(threadRefs(thread, linked), linked.length > 0, data?.tickets);
 }
 
-/** La cible d'action de thread d'une ligne de la sidebar. */
-function actionTarget(thread: PluginSidebarThread): PluginThreadActionTarget {
-  return {
-    id: thread.id,
-    projectId: thread.projectId,
-    parentThreadId: thread.parentThreadId,
-    parentNotifications: thread.parentNotifications,
-    archivedAt: thread.archivedAt,
-    pinnedAt: thread.pinnedAt,
-    sectionId: thread.sectionId,
-    isUnread: thread.isUnread,
-    status: thread.status,
-    environment: thread.environment?.id ? { id: thread.environment.id, path: thread.environment.path } : null,
-  };
-}
-
 /** Vrai si le dernier `run` de l'action a bien ouvert l'onglet. */
 let lastOpenAccepted = false;
 
@@ -130,7 +112,7 @@ function useRowData({ threads }: ExperimentalThreadRowMetadataDataInput): RowDat
 
 function TicketBadges({ thread, data }: ExperimentalThreadRowMetadataProps<RowData>) {
   const tickets = ticketsOf(thread, data);
-  const [entry] = experimental_useThreadActions(actionTarget(thread), { keys: [OPEN_ACTION_KEY] });
+  const [entry] = experimental_useThreadActions(thread, { keys: [OPEN_ACTION_KEY] });
   const { threadId: currentThreadId } = useBbContext();
   const entryRef = useRef(entry);
   entryRef.current = entry;
@@ -265,7 +247,7 @@ export default definePluginApp((app) => {
     icon: "tadah/ticket",
     group: "tadah",
     useData: useActionData,
-    item({ thread, data, navigate, experimental_panel }) {
+    item({ thread, data, navigate, panel }) {
       const tickets = data?.tickets.get(thread.id) ?? [];
       if (tickets.length === 0) return null;
       return {
@@ -280,17 +262,17 @@ export default definePluginApp((app) => {
           if (thread.id === focusedThreadId) {
             if (
               leaving &&
-              JSON.stringify(experimental_panel.getTabs()) === leaving.tabs &&
+              JSON.stringify(panel.getTabs()) === leaving.tabs &&
               Date.now() - leaving.at < SURFACE_SWITCH_MAX_MS
             ) {
               lastOpenAccepted = false;
               return;
             }
             leaving = null;
-            openTicketTab(experimental_panel, ref);
+            openTicketTab(panel, ref);
             return;
           }
-          leaving = { tabs: JSON.stringify(experimental_panel.getTabs()), at: Date.now() };
+          leaving = { tabs: JSON.stringify(panel.getTabs()), at: Date.now() };
           pendingOpen = { threadId: thread.id, ref, at: Date.now() };
           navigate.toThread(thread.id);
         },
